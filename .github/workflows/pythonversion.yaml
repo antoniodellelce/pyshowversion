@@ -1,0 +1,30 @@
+# This is a basic workflow to demonstrate checking the default Python version.
+# It's a good practice to name your workflow file something descriptive,
+# for example, 'check-python-version.yml'.
+
+name: Check Default Python Version
+
+# Controls when the workflow will run
+# This example triggers the workflow on every push to the main branch
+# and also allows you to run it manually from the Actions tab.
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "check_python_version"
+  check_python_version:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # No need to check out the repository for this simple task
+      # - uses: actions/checkout@v3
+
+      # Runs a single command using the runners shell
+      - name: Display Python version
+        run: python --version
+
